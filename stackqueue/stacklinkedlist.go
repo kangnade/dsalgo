@@ -44,3 +44,12 @@ func (s *Stack[T]) Pop() (item T, err error){
 	(*s).size--
 	return res, nil
 }
+
+// ToSlice converts the Stack to Slice for the (item T)
+func (s *Stack[T]) ToSlice() []T {
+	result := make([]T, 0, (*s).Size())
+	for cur := (*s).first; cur != nil; cur = cur.next{
+		result = append(result, cur.item)
+	}
+	return result;
+}
